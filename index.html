@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تمكين | منصة التقنيات التعليمية</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- خطوط -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'display': ['Amiri', 'serif'],
+                        'body': ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#1a1a2e',
+                        'secondary': '#16213e',
+                        'accent': '#c9a227',
+                        'accent-light': '#e8d48b',
+                        'cream': '#faf3e0',
+                        'terracotta': '#c45c26',
+                        'deep': '#0f0f23',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg: #0f0f23;
+            --fg: #faf3e0;
+            --muted: #8b8b9e;
+            --accent: #c9a227;
+            --card: rgba(26, 26, 46, 0.85);
+            --border: rgba(201, 162, 39, 0.3);
+            --glow: rgba(201, 162, 39, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            overflow-x: hidden;
+        }
+
+        /* خلفيات متحركة */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(201, 162, 39, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(196, 92, 38, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(22, 33, 62, 0.5) 0%, transparent 70%);
+        }
+
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .shape-1 { width: 400px; height: 400px; background: rgba(201, 162, 39, 0.1); top: 10%; right: -10%; animation-delay: 0s; }
+        .shape-2 { width: 300px; height: 300px; background: rgba(196, 92, 38, 0.08); bottom: 20%; left: -5%; animation-delay: -5s; }
+        .shape-3 { width: 250px; height: 250px; background: rgba(201, 162, 39, 0.06); top: 50%; left: 30%; animation-delay: -10s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(30px, -30px) rotate(5deg); }
+            50% { transform: translate(-20px, 20px) rotate(-5deg); }
+            75% { transform: translate(20px, 30px) rotate(3deg); }
+        }
+
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: 
+                linear-gradient(rgba(201, 162, 39, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(201, 162, 39, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+
+        /* أنيميشن */
+        @keyframes fadeInUp { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes fadeInScale { from { opacity:0; transform:scale(0.9); } to { opacity:1; transform:scale(1); } }
+        .animate-fade-in-up { animation:fadeInUp 0.8s ease-out forwards; }
+        .animate-fade-in-scale { animation:fadeInScale 0.6s ease-out forwards; }
+        .stagger-1 { animation-delay:0.1s; }
+        .stagger-2 { animation-delay:0.2s; }
+        .stagger-3 { animation-delay:0.3s; }
+        .stagger-4 { animation-delay:0.4s; }
+
+        /* بطاقات */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .card:hover::before { opacity: 1; }
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(201, 162, 39, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 60px rgba(201, 162, 39, 0.1);
+        }
+
+        /* أزرار */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #d4a825);
+            color: var(--bg);
+            font-weight: 700;
+            padding: 14px 32px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        .btn-primary:hover::before { left: 100%; }
+        .btn-primary:hover { transform: scale(1.05); box-shadow: 0 10px 30px rgba(201, 162, 39, 0.4); }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent);
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 12px;
+            border: 2px solid var(--accent);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover { background: rgba(201, 162, 39, 0.1); transform: translateY(-2px); }
+
+        /* مودال */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 15, 35, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-content {
+            background: linear-gradient(145deg, rgba(26, 26, 46, 0.98), rgba(22, 33, 62, 0.95));
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        .modal-overlay.active .modal-content { transform: scale(1) translateY(0); }
+
+        /* category pills */
+        .category-pill {
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        .category-pill.active { background: var(--accent); color: var(--bg); }
+        .category-pill:not(.active) { background: rgba(201, 162, 39, 0.1); color: var(--accent); border-color: rgba(201, 162, 39, 0.3); }
+        .category-pill:not(.active):hover { background: rgba(201, 162, 39, 0.2); }
+
+        /* level dots */
+        .level-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+        .level-dot.inactive { background: rgba(201, 162, 39, 0.3); }
+
+        /* شريط التقدم */
+        .progress-header {
+            background: rgba(26, 26, 46, 0.7);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 0.5rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            backdrop-filter: blur(10px);
+        }
+        .progress-bar-bg { width: 120px; height: 8px; background: #1e3a5a; border-radius: 20px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #f5b342); border-radius: 20px; transition: width 0.3s ease; }
+
+        /* أنشطة وصفحات */
+        .content-box, .activity-box, .resources-box, .assessment-box {
+            background: #0f1c2e;
+            border-radius: 30px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-right: 6px solid var(--accent);
+        }
+        .activity-box { border-right-color: #f5b342; }
+        .resources-box { border-right-color: #2ecf8e; }
+        .assessment-box { border-right-color: #b87333; }
+        .activity-list { list-style: none; margin-top: 1rem; }
+        .activity-list li {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            background: #102334;
+            padding: 0.8rem 1.2rem;
+            border-radius: 30px;
+            border: 1px solid #2a4064;
+        }
+        .activity-list li i { color: #f5b342; font-size: 1.3rem; min-width: 2rem; }
+
+        /* تبويبات */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            margin-bottom: 1.2rem;
+            border-bottom: 1px solid rgba(201, 162, 39, 0.3);
+            padding-bottom: 0.5rem;
+        }
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: #b0ceff;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+        .tab-btn.active {
+            background: var(--accent);
+            color: var(--bg);
+        }
+        .tab-pane {
+            display: none;
+            background: #0a1625;
+            border-radius: 24px;
+            padding: 1.2rem;
+            border-right: 6px solid var(--accent);
+        }
+        .tab-pane.active-pane {
+            display: block;
+        }
+        .tab-pane i { color: #f5b342; margin-left: 0.5rem; }
+
+        /* بحث */
+        .search-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 0.6rem 1.5rem;
+            color: var(--accent);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .search-btn:hover { background: rgba(201,162,39,0.1); border-color: var(--accent); }
+        .search-modal-content { background: var(--card); border: 1px solid var(--border); border-radius: 24px; max-width:500px; width:100%; }
+        .search-results { max-height:400px; overflow-y:auto; padding:1rem; }
+        .search-item {
+            display:block; width:100%; text-align:right; background:rgba(26,26,46,0.9); border:none; border-radius:30px; padding:1rem; margin-bottom:0.5rem; color:white; cursor:pointer; transition:0.2s;
+        }
+        .search-item:hover { background:#1e3a5a; }
+
+        /* تذييل */
+        .footer-glass {
+            background: rgba(15, 15, 35, 0.8);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(201, 162, 39, 0.1);
+        }
+
+        /* نص متدرج */
+        .text-gradient {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* أيقونة الحاوية */
+        .icon-container {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(201, 162, 39, 0.2), rgba(201, 162, 39, 0.1));
+            border: 1px solid rgba(201, 162, 39, 0.3);
+        }
+        /* زر التوسيع */
+        .expand-btn {
+            background: transparent;
+            border: none;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 1rem 0 0.5rem;
+        }
+        .expand-btn i { transition: transform 0.3s; }
+        .expanded .expand-btn i { transform: rotate(180deg); }
+        .expanded-content { display: none; margin-top: 1.5rem; border-top: 1px solid rgba(201,162,39,0.2); padding-top: 1.2rem; }
+        .expanded .expanded-content { display: block; }
+        
+        /* ملخص المنصة */
+        .summary-card {
+            background: linear-gradient(145deg, rgba(201, 162, 39, 0.1), rgba(26, 26, 46, 0.8));
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+        .summary-item {
+            background: rgba(15, 15, 35, 0.6);
+            border-radius: 20px;
+            padding: 1.2rem;
+            border-right: 4px solid var(--accent);
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+        }
+        .presentation-slide {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            margin-bottom: 1rem;
+            transition: transform 0.3s;
+        }
+        .presentation-slide:hover {
+            transform: translateX(-5px);
+            border-color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <!-- خلفيات -->
+    <div class="bg-pattern"></div>
+    <div class="grid-overlay"></div>
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- رأس الصفحة -->
+    <header class="header-glass fixed top-0 left-0 right-0 z-50" style="background:rgba(15,15,35,0.8); backdrop-filter:blur(20px); border-bottom:1px solid rgba(201,162,39,0.1);">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between flex-wrap gap-4">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent to-terracotta flex items-center justify-center">
+                        <svg class="w-7 h-7 text-deep" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="font-display text-2xl font-bold text-gradient">تمكين</h1>
+                        <p class="text-xs text-muted">منصة التقنيات التعليمية</p>
+                    </div>
+                </div>
+                <!-- شريط التقدم والبحث -->
+                <div class="flex items-center gap-4">
+                    <div class="progress-header hidden sm:flex">
+                        <i class="fas fa-chart-line text-accent"></i>
+                        <span id="progressText" class="text-sm">0%</span>
+                        <div class="progress-bar-bg">
+                            <div class="progress-fill" id="progressBar" style="width:0%"></div>
+                        </div>
+                    </div>
+                    <button class="search-btn" id="searchBtn"><i class="fas fa-search ml-2"></i> بحث</button>
+                    <button class="btn-primary hidden md:block" onclick="startDevelopment()">ابدأ التطوير</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم البطل (hero) -->
+    <section class="pt-32 pb-16 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/30">
+                        <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+                        <span class="text-accent text-sm font-medium">تمكين · التقنيات التعليمية</span>
+                    </div>
+                    <h1 class="font-display text-5xl md:text-7xl font-bold leading-tight">
+                        <span class="text-cream">منصة</span> <span class="text-gradient">تمكين</span><br>
+                        <span class="text-4xl">للتقنيات التعليمية</span>
+                    </h1>
+                    <p class="text-xl text-cream/70">٢٠ تدريباً متخصصاً في استراتيجيات التعلم، التقويم، والهوية. أنشطة تفاعلية وتقييم ذاتي.</p>
+                    <div class="flex gap-4">
+                        <button class="btn-primary" onclick="scrollToTrainings()" id="browseTrainingsBtn">استعرض التدريبات</button>
+                        <button class="btn-secondary" onclick="showPresentation()"><i class="fas fa-play ml-2"></i>عرض تقديمي</button>
+                    </div>
+                </div>
+                <!-- بطاقة إحصائية سريعة -->
+                <div class="card p-6 animate-fade-in-scale stagger-2">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="icon-container text-accent text-2xl"><i class="fas fa-chart-pie"></i></div>
+                        <span class="text-xl font-bold">تقدمك في التطوير</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div><div class="flex justify-between"><span>الفلسفة والهوية</span><span>٤/٥</span></div><div class="h-2 bg-accent/20 rounded-full"><div class="h-2 bg-accent rounded-full" style="width:80%"></div></div></div>
+                        <div><div class="flex justify-between"><span>استراتيجيات التعلم</span><span>٣/٥</span></div><div class="h-2 bg-accent/20 rounded-full"><div class="h-2 bg-accent rounded-full" style="width:60%"></div></div></div>
+                        <div><div class="flex justify-between"><span>التقنية</span><span>٢/٥</span></div><div class="h-2 bg-accent/20 rounded-full"><div class="h-2 bg-accent rounded-full" style="width:40%"></div></div></div>
+                        <div><div class="flex justify-between"><span>التصميم والتقويم</span><span>١/٥</span></div><div class="h-2 bg-accent/20 rounded-full"><div class="h-2 bg-accent rounded-full" style="width:20%"></div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ملخص المنصة (عرض تقديمي) -->
+    <section class="px-6 pb-8" id="presentationSection" style="display: none;">
+        <div class="max-w-7xl mx-auto">
+            <div class="summary-card">
+                <div class="flex items-center gap-3 mb-6">
+                    <i class="fas fa-presentation text-accent text-3xl"></i>
+                    <h2 class="font-display text-3xl font-bold text-gradient">ملخص المنصة</h2>
+                    <button class="btn-secondary mr-auto" onclick="hidePresentation()"><i class="fas fa-times ml-2"></i>إغلاق</button>
+                </div>
+                
+                <!-- إحصائيات سريعة -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div class="summary-item text-center">
+                        <div class="stat-number">٢٠</div>
+                        <div class="text-accent">تدريباً</div>
+                    </div>
+                    <div class="summary-item text-center">
+                        <div class="stat-number">٤</div>
+                        <div class="text-accent">مسارات</div>
+                    </div>
+                    <div class="summary-item text-center">
+                        <div class="stat-number">١٠٠+</div>
+                        <div class="text-accent">نشاط</div>
+                    </div>
+                    <div class="summary-item text-center">
+                        <div class="stat-number">١٠</div>
+                        <div class="text-accent">ساعات تعلم</div>
+                    </div>
+                </div>
+
+                <!-- شرائح العرض -->
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="presentation-slide">
+                        <i class="fas fa-brain text-accent text-2xl mb-2"></i>
+                        <h3 class="font-bold text-xl mb-2">الفلسفة والهوية</h3>
+                        <p class="text-cream/70 text-sm">٥ تدريبات متخصصة في تطوير المناهج، تعزيز الهوية، ومعايير الجودة الوطنية</p>
+                        <div class="mt-3 flex gap-2">
+                            <span class="text-xs bg-accent/20 px-2 py-1 rounded">تطوير المناهج</span>
+                            <span class="text-xs bg-accent/20 px-2 py-1 rounded">الهوية</span>
+                            <span class="text-xs bg-accent/20 px-2 py-1 rounded">الجودة</span>
+                        </div>
+                    </div>
+                    
+                    <div class="presentation-slide">
+                        <i class="fas fa-people-arrows text-accent text-2xl mb-2"></i>
+                        <h3 class="font-bold text-xl mb-2">استراتيجيات التعلم</h3>
+                        <p class="text-cream/70 text-sm">٥ تدريبات في التعلم النشط، التعلم القائم على المشاريع، الصف المقلوب</p>
+                        <div class="mt-3 flex gap-2">
+                            <span class="text-xs bg-accent/20 px-2 py-1 rounded">تعلم نشط</span>
+                            <span class="text-xs bg-accent/20 px-2 py-1 rounded">PBL</span>
+                            <span class="text-xs bg-accent/20 px-2 py-1 rounded">صف مقلوب</span>
+                        </div>
+                    </div>
+                    
+                    <div class="presentation-slide">
+                        <i class="fas fa-robot text-accent text-2xl mb-2"></i>
+                        <h3 class="font-bold text-xl mb-2">التقنية والمستقبل</h3>
+                        <p class="text-cream/70 text-sm">٥ تدريبات في الذكاء الاصطناعي، الواقع الافتراضي، المنصات التعليمية</p>
+                        <div class="mt-3 flex gap-2">
+                            <span class="text-xs bg-accent/20 px-2 py-1 rounded">AI</span>
+                            <span class="text-xs bg-accent/20 px-2 py-1 rounded">VR/AR</span>
+                            <span class="text-xs bg-accent/20 px-2 py-1 rounded">منصات</span>
+                        </div>
+                    </div>
+                    
+                    <div class="presentation-slide">
+                        <i class="fas fa-pencil-ruler text-accent text-2xl mb-2"></i>
+                        <h3 class="font-bold text-xl mb-2">التصميم والتقويم</h3>
+                        <p class="text-cream/70 text-sm">٥ تدريبات في تصميم الوحدات، التقويم البديل، تحليل البيانات</p>
+                        <div class="mt-3 flex gap-2">
+                            <span class="text-xs bg-accent/20 px-2 py-1 rounded">تصميم</span>
+                            <span class="text-xs bg-accent/20 px-2 py-1 rounded">تقويم</span>
+                            <span class="text-xs bg-accent/20 px-2 py-1 rounded">تحليل</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مميزات المنصة -->
+                <div class="mt-6 grid md:grid-cols-3 gap-4">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check-circle text-accent text-xl"></i>
+                        <span>تتبع التقدم الشخصي</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check-circle text-accent text-xl"></i>
+                        <span>أنشطة تفاعلية متنوعة</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check-circle text-accent text-xl"></i>
+                        <span>تقييم ذاتي لكل تدريب</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- فلاتر المسارات -->
+    <section class="px-6">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-center gap-3 mb-8" id="categoryFilter"></div>
+    </section>
+
+    <!-- شبكة البطاقات -->
+    <section class="px-6 pb-16" id="trainingsSection">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="cardsGrid"></div>
+    </section>
+
+    <!-- تذييل -->
+    <footer class="footer-glass py-8 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2"><i class="fas fa-crown text-accent text-2xl"></i><span class="font-display text-xl font-bold text-gradient">تمكين</span></div>
+            <p class="text-cream/60 text-sm">جميع الحقوق محفوظة 2025 - منصة تمكين للتقنيات التعليمية</p>
+            <div class="flex gap-4">
+                <a href="#" class="text-accent hover:text-accent-light"><i class="fab fa-twitter fa-lg"></i></a>
+                <a href="#" class="text-accent hover:text-accent-light"><i class="fab fa-instagram fa-lg"></i></a>
+                <a href="#" class="text-accent hover:text-accent-light"><i class="fab fa-youtube fa-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- مودال البحث -->
+    <div class="modal-overlay" id="searchModal" style="align-items:flex-start; padding-top:10vh;"><div class="search-modal-content p-6"><div class="flex items-center gap-4 border-b border-accent/20 pb-4 mb-4"><i class="fas fa-search text-accent text-xl"></i><input type="text" id="searchInput" placeholder="ابحث عن تدريب..." class="w-full bg-transparent border-none outline-none text-white text-lg"></div><div id="searchResults" class="search-results"></div></div></div>
+
+    <script>
+        // ==================== بيانات التدريبات (20 تدريباً كاملة) ====================
+        const trainingData = [
+            // ========== الفلسفة والهوية (1-5) ==========
+            { id:1, path:'philosophy', pathName:'الفلسفة والهوية', level:1, title:'فلسفة تطوير المناهج الحديثة', 
+              icon:'<i class="fas fa-brain"></i>', 
+              objective:'التعرف على مفهوم التطوير الشامل للمناهج',
+              content:'<p>في عصر التحولات السريعة، لم يعد تطوير المنهج مجرد تعديل على الكتاب المدرسي، بل عملية شاملة: إعادة التفكير في الأهداف، الانتقال من الحفظ إلى البناء، مراعاة نظريات التعلم الحديثة، التكامل بين المعارف والمهارات والقيم.</p>', 
+              activities:'<ul class="activity-list"><li><i class="fas fa-check-circle"></i> 1. حلل منهجاً دراسياً تقليدياً وفق معايير التعلم النشط.</li><li><i class="fas fa-check-circle"></i> 2. اقترح ٣ طرق لدمج القيم في وحدة دراسية.</li><li><i class="fas fa-check-circle"></i> 3. صمم خريطة منهج تراعي التكامل الرأسي والأفقي.</li><li><i class="fas fa-check-circle"></i> 4. قارن بين نموذج تطوير Taba ونموذج Tyler.</li><li><i class="fas fa-check-circle"></i> 5. اكتب فلسفتك الشخصية في تطوير المناهج.</li><li><i class="fas fa-check-circle"></i> 6. ناقش إيجابيات وسلبيات المركزية في المناهج.</li><li><i class="fas fa-check-circle"></i> 7. كيف توازن بين المحتوى والمهارات؟</li><li><i class="fas fa-check-circle"></i> 8. أعد تصميم درس ليكون أكثر تركيزاً على المتعلم.</li><li><i class="fas fa-check-circle"></i> 9. ابحث عن نظرية تعلم حديثة وطبقها على منهج لغوي.</li><li><i class="fas fa-check-circle"></i> 10. ضع خطة لتطوير منهج اللغة العربية في مدرستك.</li></ul>',
+              resources:'<ul class="activity-list"><li><i class="fas fa-video"></i> فيديو: "مستقبل التعليم" (YouTube).</li><li><i class="fas fa-file-pdf"></i> مقال: "رؤية 2030 وتطوير المناهج".</li><li><i class="fas fa-link"></i> موقع: منظمة اليونسكو – إطار الكفايات.</li><li><i class="fas fa-book"></i> كتاب: "تطوير المناهج الدراسية" (PDF).</li></ul>',
+              assessment:'<ul class="activity-list"><li><i class="fas fa-question-circle"></i> س1: ما الفرق بين التطوير الكمي والكيفي؟ أعط مثالاً.</li><li><i class="fas fa-question-circle"></i> س2: كيف يمكن تطبيق نظرية بياجيه في تطوير المنهج؟</li><li><i class="fas fa-tasks"></i> مشروع: تقديم تقرير عن منهج محلل وفق المعايير.</li><li><i class="fas fa-star"></i> معيار الإتقان: تغطية ٨٠٪ من عناصر القائمة.</li></ul>' 
+            },
+            { id:2, path:'philosophy', pathName:'الفلسفة والهوية', level:2, title:'تعزيز الهوية العربية في المحتوى', 
+              icon:'<i class="fas fa-flag"></i>', 
+              objective:'غرس القيم العربية والإسلامية في المحتوى',
+              content:'<p>الهوية العربية ليست شعاراً، بل روح تسري في المحتوى: اختيار النصوص من التراث، الإشارة للعلماء العرب، توظيف اللغة العربية الفصحى، ربط المفاهيم بالقيم.</p>', 
+              activities:'<ul class="activity-list"><li><i class="fas fa-check-circle"></i> 1. اختر درساً وعدّله ليشير لعالم عربي.</li><li><i class="fas fa-check-circle"></i> 2. اجمع ٥ نصوص من التراث تناسب المرحلة.</li><li><i class="fas fa-check-circle"></i> 3. صمم نشاطاً يستخرج القيم من نص شعري.</li><li><i class="fas fa-check-circle"></i> 4. أضف مثالاً من البيئة العربية لدرس في الرياضيات.</li><li><i class="fas fa-check-circle"></i> 5. ناقش مفهوم "العروبة" في المناهج الحالية.</li><li><i class="fas fa-check-circle"></i> 6. كيف يمكن تعزيز اللغة الفصحى دون إهمال العامية؟</li><li><i class="fas fa-check-circle"></i> 7. أعد صياغة قصة عالمية بقالب عربي.</li><li><i class="fas fa-check-circle"></i> 8. أنشئ معجماً للمصطلحات العلمية بالعربية.</li><li><i class="fas fa-check-circle"></i> 9. وثق سيرة عالم عربي وقدمها كأنشودة.</li><li><i class="fas fa-check-circle"></i> 10. قيّم منهجاً من حيث تغطية الهوية ( rubric ).</li></ul>',
+              resources:'<ul class="activity-list"><li><i class="fas fa-link"></i> قائمة بعلماء عرب ومساهماتهم.</li><li><i class="fas fa-database"></i> قاعدة بيانات لأمثال عربية ومفردات تراثية.</li><li><i class="fas fa-film"></i> فيلم وثائقي: "العربية هوية".</li></ul>',
+              assessment:'<ul class="activity-list"><li><i class="fas fa-pen"></i> أنتج درساً نموذجياً يعزز الهوية.</li><li><i class="fas fa-check-double"></i> معيار النجاح: توظيف ٥ عناصر تراثية على الأقل.</li></ul>' 
+            },
+            { id:3, path:'philosophy', pathName:'الفلسفة والهوية', level:1, title:'الطالب محور العملية التعليمية', 
+              icon:'<i class="fas fa-user-graduate"></i>', 
+              objective:'الانتقال من التلقين إلى التعلم النشط',
+              content:'<p>مراعاة الخصائص النمائية، تقديم تجارب متنوعة، بناء المناهج على أساس الفروق الفردية، تمكين الطالب من المشاركة.</p>', 
+              activities:'<ul class="activity-list"><li><i class="fas fa-check-circle"></i> 1. صمم شخصية متعلم (Persona) لطالب في مرحلة معينة.</li><li><i class="fas fa-check-circle"></i> 2. اختر نشاطاً يناسب أنماط التعلم المختلفة.</li><li><i class="fas fa-check-circle"></i> 3. حوّل شرحاً تقليدياً إلى نشاط استقصائي.</li><li><i class="fas fa-check-circle"></i> 4. اكتب قصة قصيرة يختار الطالب نهايتها.</li><li><i class="fas fa-check-circle"></i> 5. صمم بطاقة اختيارات (choice board) لدرس نحو.</li><li><i class="fas fa-check-circle"></i> 6. كيف تتيح للطالب تقييم نفسه؟ أعد استبانة.</li><li><i class="fas fa-check-circle"></i> 7. ناقش دور المعلم كميسر مقابل ناقل معرفة.</li><li><i class="fas fa-check-circle"></i> 8. طبق استراتيجية "المحطات التعليمية" في فصل افتراضي.</li><li><i class="fas fa-check-circle"></i> 9. خطط لمشروع يختاره الطالب بنفسه.</li><li><i class="fas fa-check-circle"></i> 10. قارن بين صف تقليدي وآخر يركز على المتعلم.</li></ul>',
+              resources:'<ul class="activity-list"><li><i class="fas fa-video"></i> نظرية بياجيه في النمو المعرفي.</li><li><i class="fas fa-video"></i> فيديو: "التعلم بالمشاريع".</li><li><i class="fas fa-file-pdf"></i> دليل المعلم للتعلم النشط.</li></ul>',
+              assessment:'<ul class="activity-list"><li><i class="fas fa-file-powerpoint"></i> قدم خطة درس تضع الطالب في المركز.</li><li><i class="fas fa-check"></i> معيار الإتقان: ذكر ٥ أدوار للطالب في الدرس.</li></ul>' 
+            },
+            { id:4, path:'philosophy', pathName:'الفلسفة والهوية', level:2, title:'القيم الوطنية والمواطنة الرقمية', 
+              icon:'<i class="fas fa-handshake"></i>', 
+              objective:'دمج قيم المواطنة والسلوك الرقمي',
+              content:'<p>المواطنة الرقمية: آداب التعامل، حماية الخصوصية، مكافحة التنمر الإلكتروني. وكيف ندمجها في المناهج.</p>', 
+              activities:'<ul class="activity-list"><li><i class="fas fa-check-circle"></i> 1. اكتب سيناريو يعالج التنمر الإلكتروني.</li><li><i class="fas fa-check-circle"></i> 2. صمم ملصقاً عن حقوق وواجبات المواطن الرقمي.</li><li><i class="fas fa-check-circle"></i> 3. ناقش قضية خصوصية في وسائل التواصل.</li><li><i class="fas fa-check-circle"></i> 4. أدرج درساً عن الأمن السيبراني في مادة اللغة.</li><li><i class="fas fa-check-circle"></i> 5. أنشئ اختباراً عن المواطنة الرقمية.</li><li><i class="fas fa-check-circle"></i> 6. كيف تعلم الطالب التمييز بين الأخبار الكاذبة؟</li><li><i class="fas fa-check-circle"></i> 7. صمم نشاطاً يتضمن كتابة تغريدة إيجابية.</li><li><i class="fas fa-check-circle"></i> 8. ناقش أخلاقيات الذكاء الاصطناعي.</li><li><i class="fas fa-check-circle"></i> 9. أعد صياغة حديث نبوي في سياق رقمي.</li><li><i class="fas fa-check-circle"></i> 10. قيم حملة توعوية رقمية من إعداد الطلاب.</li></ul>',
+              resources:'<ul class="activity-list"><li><i class="fas fa-file-pdf"></i> دليل المواطنة الرقمية.</li><li><i class="fas fa-video"></i> فيديو: "المواطنة الرقمية للأطفال".</li><li><i class="fas fa-link"></i> موقع: هيئة الاتصالات والتقنية.</li></ul>',
+              assessment:'<ul class="activity-list"><li><i class="fas fa-video"></i> أنتج فيديو قصير (دقيقتان) عن أحد مبادئ المواطنة الرقمية.</li><li><i class="fas fa-check"></i> معيار الإتقان: وضوح الرسالة وتضمنيها ٣ مبادئ.</li></ul>' 
+            },
+            { id:5, path:'philosophy', pathName:'الفلسفة والهوية', level:2, title:'معايير الجودة الوطنية للمناهج', 
+              icon:'<i class="fas fa-certificate"></i>', 
+              objective:'التعرف على المعايير وتطبيقها',
+              content:'<p>معايير المحتوى، الأهداف، الأنشطة، التقويم، الإخراج الفني.</p>', 
+              activities:'<ul class="activity-list"><li><i class="fas fa-check-circle"></i> 1. استخدم قائمة تحقق لتقييم وحدة دراسية.</li><li><i class="fas fa-check-circle"></i> 2. أعد كتابة هدف غير قابل للقياس ليكون SMART.</li><li><i class="fas fa-check-circle"></i> 3. قيم أنشطة الكتاب من حيث تنوع المستويات.</li><li><i class="fas fa-check-circle"></i> 4. اقترح تحسينات على الإخراج الفني لكتاب.</li><li><i class="fas fa-check-circle"></i> 5. قارن بين معايير وطنية ودولية.</li><li><i class="fas fa-check-circle"></i> 6. صمم بطاقة تقييم لمنهج وفق معايير الجودة.</li><li><i class="fas fa-check-circle"></i> 7. حلل توزيع الأسئلة في اختبار من حيث الشمول.</li><li><i class="fas fa-check-circle"></i> 8. اكتب تقريراً عن مدى تحقيق منهج للجودة.</li><li><i class="fas fa-check-circle"></i> 9. ناقش أهمية المعايير في توحيد المخرجات.</li><li><i class="fas fa-check-circle"></i> 10. طبق معايير محددة على درس من تصميمك.</li></ul>',
+              resources:'<ul class="activity-list"><li><i class="fas fa-file-pdf"></i> وثيقة معايير الجودة (وزارة التعليم).</li><li><i class="fas fa-link"></i> دليل تقييم المناهج (اليونسكو).</li><li><i class="fas fa-file"></i> نماذج لوحدات مطبقة.</li></ul>',
+              assessment:'<ul class="activity-list"><li><i class="fas fa-file-word"></i> قدم تقرير تقييم لوحدة دراسية يوضح مدى مطابقتها للمعايير.</li><li><i class="fas fa-check"></i> معيار الإتقان: تغطية جميع المجالات.</li></ul>' 
+            },
+            // ========== استراتيجيات التعلم (6-10) ==========
+            { id:6, path:'strategies', pathName:'استراتيجيات التعلم', level:1, title:'التعلم النشط في اللغة العربية', 
+              icon:'<i class="fas fa-people-arrows"></i>', 
+              objective:'توظيف إستراتيجيات التعلم النشط في تعليم اللغة',
+              content:'<p>استراتيجية فكر-زاوج-شارك، التعلم التعاوني، الاكتشاف الموجه، التعلم باللعب. تحويل الدرس التقليدي إلى ورشة تفاعلية.</p>', 
+              activities:'<ul class="activity-list"><li><i class="fas fa-check-circle"></i> 1. طبق فكر-زاوج-شارك في درس قواعد.</li><li><i class="fas fa-check-circle"></i> 2. صمم لعبة لغوية (كلمات متقاطعة).</li><li><i class="fas fa-check-circle"></i> 3. أعد درس نحو بطريقة الاكتشاف الموجه.</li><li><i class="fas fa-check-circle"></i> 4. نظم مسابقة إملاء بين مجموعات.</li><li><i class="fas fa-check-circle"></i> 5. استخدم إستراتيجية الكرسي الساخن لشخصية أدبية.</li><li><i class="fas fa-check-circle"></i> 6. أعد بناء درس باستخدام التعلم التعاوني.</li><li><i class="fas fa-check-circle"></i> 7. صمم بطاقات أدوار للمجموعات.</li><li><i class="fas fa-check-circle"></i> 8. كيف تحول نصاً للقراءة إلى مسرحية تفاعلية؟</li><li><i class="fas fa-check-circle"></i> 9. طبق إستراتيجية "أكمل القصة" في التعبير.</li><li><i class="fas fa-check-circle"></i> 10. قيم أثر نشاط تعاوني على تحصيل الطلاب.</li></ul>',
+              resources:'<ul class="activity-list"><li><i class="fas fa-file-pdf"></i> كتاب: "استراتيجيات التعلم النشط".</li><li><i class="fas fa-link"></i> روابط لقنوات يوتيوب تعليمية.</li><li><i class="fas fa-file"></i> أوراق عمل قابلة للطباعة.</li></ul>',
+              assessment:'<ul class="activity-list"><li><i class="fas fa-file-powerpoint"></i> قدم خطة درس كاملة تستخدم ٣ استراتيجيات نشطة على الأقل.</li><li><i class="fas fa-check"></i> معيار الإتقان: تفعيل دور الطالب في ٨٠٪ من الوقت.</li></ul>' 
+            },
+            { id:7, path:'strategies', pathName:'استراتيجيات التعلم', level:2, title:'التعلم القائم على المشاريع (PBL)', 
+              icon:'<i class="fas fa-project-diagram"></i>', 
+              objective:'تصميم مشروعات لغوية تحل مشكلات حقيقية',
+              content:'<p>السؤال الجوهري، المنتج النهائي، التخطيط الزمني، توزيع الأدوار، معايير التقييم. التعلم من خلال العمل وإنتاج شيء ملموس.</p>', 
+              activities:'<ul class="activity-list"><li><i class="fas fa-check-circle"></i> 1. صمم مشروع "مجلة مدرسية" بخطواته العشر.</li><li><i class="fas fa-check-circle"></i> 2. اكتب سؤالاً جوهرياً لمشروع عن البيئة.</li><li><i class="fas fa-check-circle"></i> 3. وزع الأدوار في فريق افتراضي.</li><li><i class="fas fa-check-circle"></i> 4. أعد جدولاً زمنياً لمشروع مدته ٤ أسابيع.</li><li><i class="fas fa-check-circle"></i> 5. صمم rubric لتقييم مشروع لغوي.</li><li><i class="fas fa-check-circle"></i> 6. نفذ مشروع "معرض الخط العربي" في مدرسة.</li><li><i class="fas fa-check-circle"></i> 7. اطلب من الطلاب إنتاج فيديو قصير عن تراث بلدهم.</li><li><i class="fas fa-check-circle"></i> 8. ناقش التحديات المحتملة في PBL وكيف تواجهها.</li><li><i class="fas fa-check-circle"></i> 9. قارن بين مشروع فردي وآخر جماعي.</li><li><i class="fas fa-check-circle"></i> 10. أعد توثيق مشروع سابق مع دروس مستفادة.</li></ul>',
+              resources:'<ul class="activity-list"><li><i class="fas fa-link"></i> دليل التعلم بالمشاريع (Edutopia).</li><li><i class="fas fa-file"></i> أمثلة على مشاريع لغوية ناجحة.</li><li><i class="fas fa-file-word"></i> قالب تخطيط المشروع.</li></ul>',
+              assessment:'<ul class="activity-list"><li><i class="fas fa-file"></i> سلم مشروعك مع rubric متكامل.</li><li><i class="fas fa-check"></i> معيار الإتقان: وضوح السؤال المحوري وارتباطه بالواقع.</li></ul>' 
+            },
+            { id:8, path:'strategies', pathName:'استراتيجيات التعلم', level:1, title:'التعلم التعاوني', 
+              icon:'<i class="fas fa-users"></i>', 
+              objective:'تطبيق تقنيات العمل الجماعي في الفصل',
+              content:'<p>تكوين المجموعات، توزيع الأدوار، استراتيجيات مثل الرؤوس المرقمة، معاً نتعلم، الجيغسو. بناء مهارات التواصل والمسؤولية.</p>', 
+              activities:'<ul class="activity-list"><li><i class="fas fa-check-circle"></i> 1. طبق استراتيجية الجيغسو في درس تاريخ.</li><li><i class="fas fa-check-circle"></i> 2. صمم نشاطاً يتطلب تبادل الأدوار بين الطلاب.</li><li><i class="fas fa-check-circle"></i> 3. ناقش كيفية حل الخلافات داخل المجموعة.</li><li><i class="fas fa-check-circle"></i> 4. اختر نصاً ووزع مقاطعه على مجموعات مختلفة.</li><li><i class="fas fa-check-circle"></i> 5. قيّم أداء كل عضو باستخدام استبانة تقييم الزملاء.</li><li><i class="fas fa-check-circle"></i> 6. كيف تحفز الطلاب الخجولين على المشاركة؟</li><li><i class="fas fa-check-circle"></i> 7. أعد تصميم درس نحو باستخدام الرؤوس المرقمة.</li><li><i class="fas fa-check-circle"></i> 8. طبق "معاً نتعلم" في مراجعة الوحدة.</li><li><i class="fas fa-check-circle"></i> 9. وثق تجربة تعاونية ناجحة في صفك.</li><li><i class="fas fa-check-circle"></i> 10. صمم بطاقة ملاحظة للمعلم أثناء العمل الجماعي.</li></ul>',
+              resources:'<ul class="activity-list"><li><i class="fas fa-video"></i> فيديو: "التعلم التعاوني في الفصل".</li><li><i class="fas fa-file"></i> بطاقات أدوار قابلة للطباعة.</li><li><i class="fas fa-link"></i> أبحاث حول فاعلية التعلم التعاوني.</li></ul>',
+              assessment:'<ul class="activity-list"><li><i class="fas fa-file"></i> قدم خطة درس تعاوني متكاملة مع توزيع الأدوار وطرق التقييم.</li><li><i class="fas fa-check"></i> معيار الإتقان: تضمين ٣ استراتيجيات تعاونية مختلفة.</li></ul>' 
+            },
+            { id:9, path:'strategies', pathName:'استراتيجيات التعلم', level:2, title:'الصف المقلوب', 
+              icon:'<i class="fas fa-sync-alt"></i>', 
+              objective:'تطبيق نموذج الصف المقلوب لزيادة التفاعل',
+              content:'<p>تقديم المحتوى (فيديو/قراءة) في المنزل، وتخصيص وقت الحصة للأنشطة والتطبيق والمناقشات. أدوات وتصميم فيديوهات تفاعلية.</p>', 
+              activities:'<ul class="activity-list"><li><i class="fas fa-check-circle"></i> 1. اختر درساً وصمم فيديو قصيراً له (٥-٧ دقائق).</li><li><i class="fas fa-check-circle"></i> 2. أعد صياغة أسئلة المناقشة الصفية.</li><li><i class="fas fa-check-circle"></i> 3. خطط لنشاط تطبيقي يستغرق ٣٠ دقيقة.</li><li><i class="fas fa-check-circle"></i> 4. كيف تتأكد من أن الطالب شاهد الفيديو؟</li><li><i class="fas fa-check-circle"></i> 5. صمم اختباراً قصيراً (Quiz) للفيديو.</li><li><i class="fas fa-check-circle"></i> 6. ناقش التحديات: عدم توفر الأجهزة، ضعف الإنترنت.</li><li><i class="fas fa-check-circle"></i> 7. أعد تنظيم مقاعد الصف لتناسب العمل الجماعي.</li><li><i class="fas fa-check-circle"></i> 8. جرب منصة Edpuzzle لدمج أسئلة في الفيديو.</li><li><i class="fas fa-check-circle"></i> 9. قارن بين نتائج فصل مطبق للصفح المقلوب وآخر تقليدي.</li><li><i class="fas fa-check-circle"></i> 10. أعد تصميم وحدة كاملة بنموذج الصف المقلوب.</li></ul>',
+              resources:'<ul class="activity-list"><li><i class="fas fa-link"></i> شرح Edpuzzle و Screencastify.</li><li><i class="fas fa-file-pdf"></i> دليل الصف المقلوب للمعلمين.</li><li><i class="fas fa-video"></i> فيديوهات نماذج من مدارس مطبقة.</li></ul>',
+              assessment:'<ul class="activity-list"><li><i class="fas fa-file"></i> أنتج فيديو لدرس وخطط للنشاط الصفي المصاحب.</li><li><i class="fas fa-check"></i> معيار الإتقان: الفيديو لا يتجاوز ١٠ دقائق ويتضمن عنصر تفاعل.</li></ul>' 
+            },
+            { id:10, path:'strategies', pathName:'استراتيجيات التعلم', level:1, title:'التعلم باللعب', 
+              icon:'<i class="fas fa-gamepad"></i>', 
+              objective:'استخدام الألعاب التعليمية لتحفيز التعلم',
+              content:'<p>ألعاب ورقية، رقمية، تمثيل أدوار، مسابقات. كيف تصمم لعبة تعزز المفهوم دون أن تطغى على الهدف التعليمي.</p>', 
+              activities:'<ul class="activity-list"><li><i class="fas fa-check-circle"></i> 1. صمم لعبة ورقية (مثل الذاكرة) للمفردات.</li><li><i class="fas fa-check-circle"></i> 2. حول مراجعة للقواعد إلى مسابقة تلفزيونية.</li><li><i class="fas fa-check-circle"></i> 3. استخدم تطبيق Kahoot! في بداية الحصة.</li><li><i class="fas fa-check-circle"></i> 4. أعد تمثيل مشهد تاريخي بمسرحية قصيرة.</li><li><i class="fas fa-check-circle"></i> 5. صمم لعبة إلكترونية بسيطة باستخدام Scratch.</li><li><i class="fas fa-check-circle"></i> 6. ناقش: متى يصبح اللعب مضيعة للوقت؟</li><li><i class="fas fa-check-circle"></i> 7. أدرج لعبة في خطة درس لتعزيز مهارة نحوية.</li><li><i class="fas fa-check-circle"></i> 8. قارن بين لعبة تنافسية وأخرى تعاونية.</li><li><i class="fas fa-check-circle"></i> 9. صمم "هروب الغرفة" (Escape Room) تعليمي.</li><li><i class="fas fa-check-circle"></i> 10. قيم أثر لعبة على دافعية الطلاب.</li></ul>',
+              resources:'<ul class="activity-list"><li><i class="fas fa-link"></i> منصات ألعاب تعليمية: Kahoot, Quizizz, Gimkit.</li><li><i class="fas fa-file-pdf"></i> كتاب: "التعلم القائم على اللعب".</li><li><i class="fas fa-file"></i> نماذج ألعاب ورقية جاهزة.</li></ul>',
+              assessment:'<ul class="activity-list"><li><i class="fas fa-file"></i> صمم لعبة تعليمية (رقمية أو ورقية) تشرح بها قاعدة نحوية.</li><li><i class="fas fa-check"></i> معيار الإتقان: توثيق التعليمات وربطها بالأهداف.</li></ul>' 
+            },
+            // ========== التقنية والمستقبل (11-15) ==========
+            { id:11, path:'technology', pathName:'التقنية والمستقبل', level:2, title:'الذكاء الاصطناعي في التعليم', 
+              icon:'<i class="fas fa-robot"></i>', 
+              objective:'التعرف على تطبيقات الذكاء الاصطناعي وتوظيفها',
+              content:'<p>أنظمة التوصية، المساعدات الصوتية، تحليل بيانات الطلاب، التخصيص. أدوات مثل ChatGPT في إعداد المواد.</p>', 
+              activities:'<ul class="activity-list"><li><i class="fas fa-check-circle"></i> 1. جرب استخدام ChatGPT لتوليد أسئلة لدرس.</li><li><i class="fas fa-check-circle"></i> 2. ناقش أخلاقيات الذكاء الاصطناعي في التعليم.</li><li><i class="fas fa-check-circle"></i> 3. استخدم أداة ذكاء اصطناعي لتصميم صورة تعبر عن مفهوم.</li><li><i class="fas fa-check-circle"></i> 4. كيف يمكن للذكاء الاصطناعي تخصيص التعلم لكل طالب؟</li><li><i class="fas fa-check-circle"></i> 5. اقرأ تقريراً عن مستقبل الذكاء الاصطناعي في الفصل.</li><li><i class="fas fa-check-circle"></i> 6. جرب منصة تعلم تكيفي (مثل Khan Academy).</li><li><i class="fas fa-check-circle"></i> 7. صمم نشاطاً يستخدم فيه الطلاب الذكاء الاصطناعي.</li><li><i class="fas fa-check-circle"></i> 8. ناقش إيجابيات وسلبيات الاعتماد على المساعد الذكي.</li><li><i class="fas fa-check-circle"></i> 9. كيف نحمي الطلاب من المعلومات الخاطئة من الذكاء الاصطناعي؟</li><li><i class="fas fa-check-circle"></i> 10. خطط لورشة توعوية للطلاب حول الذكاء الاصطناعي.</li></ul>',
+              resources:'<ul class="activity-list"><li><i class="fas fa-link"></i> ChatGPT, Midjourney.</li><li><i class="fas fa-file-pdf"></i> تقرير اليونسكو: الذكاء الاصطناعي في التعليم.</li><li><i class="fas fa-video"></i> محاضرات مبسطة عن الذكاء الاصطناعي.</li></ul>',
+              assessment:'<ul class="activity-list"><li><i class="fas fa-file"></i> قدم خطة درس توظف أداة ذكاء اصطناعي في مرحلة ما.</li><li><i class="fas fa-check"></i> معيار الإتقان: تحديد الأداة ودورها بوضوح.</li></ul>' 
+            },
+            { id:12, path:'technology', pathName:'التقنية والمستقبل', level:2, title:'الواقع الافتراضي والمعزز', 
+              icon:'<i class="fas fa-vr-cardboard"></i>', 
+              objective:'استخدام تقنيات الواقع الافتراضي والمعزز في التعليم',
+              content:'<p>تطبيقات VR/AR في الرحلات الافتراضية، تشريح الجسم، استكشاف الفضاء، إحياء التاريخ. أدوات بسيطة لإنشاء تجارب.</p>', 
+              activities:'<ul class="activity-list"><li><i class="fas fa-check-circle"></i> 1. جرب تطبيق Google Expeditions (إذا كان متاحاً).</li><li><i class="fas fa-check-circle"></i> 2. صمم بطاقة AR باستخدام تطبيق HP Reveal.</li><li><i class="fas fa-check-circle"></i> 3. خطط لرحلة افتراضية إلى متحف.</li><li><i class="fas fa-check-circle"></i> 4. ناقش كيف يمكن للواقع المعزز توضيح المفاهيم المجردة.</li><li><i class="fas fa-check-circle"></i> 5. أعد تصميم درس في العلوم باستخدام AR.</li><li><i class="fas fa-check-circle"></i> 6. اكتشف تطبيقات VR مجانية للتعليم.</li><li><i class="fas fa-check-circle"></i> 7. صمم نشاطاً يقوم فيه الطلاب بإنشاء محتوى AR.</li><li><i class="fas fa-check-circle"></i> 8. قارن بين VR و AR من حيث الإمكانات والتكلفة.</li><li><i class="fas fa-check-circle"></i> 9. كيف يمكن للواقع الافتراضي مساعدة الطلاب ذوي الاحتياجات الخاصة؟</li><li><i class="fas fa-check-circle"></i> 10. قيم تجربة استخدام VR في صفك.</li></ul>',
+              resources:'<ul class="activity-list"><li><i class="fas fa-link"></i> تطبيقات: Google Arts & Culture, Merge Cube.</li><li><i class="fas fa-file"></i> دليل استخدام AR في التعليم.</li><li><i class="fas fa-video"></i> أفلام وثائقية بتقنية 360 درجة.</li></ul>',
+              assessment:'<ul class="activity-list"><li><i class="fas fa-file"></i> صمم نشاطاً تعليمياً يستخدم الواقع المعزز (باستخدام أداة مجانية).</li><li><i class="fas fa-check"></i> معيار الإتقان: توثيق خطوات النشاط والهدف منه.</li></ul>' 
+            },
+            { id:13, path:'technology', pathName:'التقنية والمستقبل', level:1, title:'منصات التعلم الإلكتروني', 
+              icon:'<i class="fas fa-laptop"></i>', 
+              objective:'إدارة الفصول الافتراضية عبر منصات التعلم',
+              content:'<p>Google Classroom, Microsoft Teams, Edmodo, Moodle. إعداد الصف، نشر المهام، التقييم، التواصل.</p>', 
+              activities:'<ul class="activity-list"><li><i class="fas fa-check-circle"></i> 1. أنشئ صفاً افتراضياً على Google Classroom.</li><li><i class="fas fa-check-circle"></i> 2. ارفع مهمة وحدد موعد تسليم.</li><li><i class="fas fa-check-circle"></i> 3. أضف طلاباً وشاركهم رابط الصف.</li><li><i class="fas fa-check-circle"></i> 4. أنشئ اختباراً باستخدام نماذج Google واربطه بالصف.</li><li><i class="fas fa-check-circle"></i> 5. استخدم Teams لعقد اجتماع مباشر.</li><li><i class="fas fa-check-circle"></i> 6. ناقش مميزات وعيوب كل منصة.</li><li><i class="fas fa-check-circle"></i> 7. أدرج رابط حصة مسجلة على YouTube.</li><li><i class="fas fa-check-circle"></i> 8. صمم شارة (badge) لتحفيز الطلاب.</li><li><i class="fas fa-check-circle"></i> 9. قيم مشاركة الطلاب من خلال تقارير المنصة.</li><li><i class="fas fa-check-circle"></i> 10. أعد تنظيم محتوى الفصل إلى وحدات ومواضيع.</li></ul>',
+              resources:'<ul class="activity-list"><li><i class="fas fa-link"></i> دليل Google Classroom للمعلمين.</li><li><i class="fas fa-video"></i> فيديوهات تعليمية عن Teams.</li><li><i class="fas fa-file"></i> مقارنة بين منصات التعلم.</li></ul>',
+              assessment:'<ul class="activity-list"><li><i class="fas fa-file"></i> جهز صفاً افتراضياً متكاملاً لمادة تختارها (باستخدام أي منصة).</li><li><i class="fas fa-check"></i> معيار الإتقان: يحتوي الصف على ٣ مهام على الأقل واختبار واحد.</li></ul>' 
+            },
+            { id:14, path:'technology', pathName:'التقنية والمستقبل', level:1, title:'التقييم الإلكتروني', 
+              icon:'<i class="fas fa-mobile-alt"></i>', 
+              objective:'تصميم اختبارات إلكترونية واستطلاعات الرأي',
+              content:'<p>أدوات مثل Google Forms, Quizizz, Socrative. أنواع الأسئلة، التصحيح الآلي، التغذية الراجعة الفورية.</p>', 
+              activities:'<ul class="activity-list"><li><i class="fas fa-check-circle"></i> 1. أنشئ اختباراً قصيراً على Google Forms (بأنماط متنوعة).</li><li><i class="fas fa-check-circle"></i> 2. استخدم Quizizz في مراجعة ممتعة.</li><li><i class="fas fa-check-circle"></i> 3. صمم استبانة لجمع آراء الطلاب عن طريقة التدريس.</li><li><i class="fas fa-check-circle"></i> 4. كيف تضمن نزاهة الاختبارات الإلكترونية؟ ناقش.</li><li><i class="fas fa-check-circle"></i> 5. أعد استخدام بنك الأسئلة لإنشاء نماذج متعددة.</li><li><i class="fas fa-check-circle"></i> 6. حلل نتائج اختبار وقدم تغذية راجعة جماعية.</li><li><i class="fas fa-check-circle"></i> 7. جرب منصة Socrative وشارك في سباق فضاء.</li><li><i class="fas fa-check-circle"></i> 8. صمم اختباراً تشخيصياً قبل بدء الوحدة.</li><li><i class="fas fa-check-circle"></i> 9. ناقش إمكانية دمج الوسائط المتعددة في الأسئلة.</li><li><i class="fas fa-check-circle"></i> 10. قارن بين اختبار ورقي وآخر إلكتروني.</li></ul>',
+              resources:'<ul class="activity-list"><li><i class="fas fa-link"></i> نماذج Google (شرح).</li><li><i class="fas fa-file"></i> دليل Quizizz للمعلمين.</li><li><i class="fas fa-video"></i> فيديو: "التقييم من أجل التعلم".</li></ul>',
+              assessment:'<ul class="activity-list"><li><i class="fas fa-file"></i> أنشئ اختباراً إلكترونياً متكاملاً (١٠ أسئلة على الأقل) مع تحديد الوقت والتغذية الراجعة.</li><li><i class="fas fa-check"></i> معيار الإتقان: استخدام ٣ أنواع مختلفة من الأسئلة.</li></ul>' 
+            },
+            { id:15, path:'technology', pathName:'التقنية والمستقبل', level:2, title:'صناعة المحتوى الرقمي', 
+              icon:'<i class="fas fa-video"></i>', 
+              objective:'إنتاج فيديوهات تعليمية ورسوم متحركة وإنفوجرافيك',
+              content:'<p>أدوات: Canva, Powtoon, Animaker, Screencastify. تصميم شرائح تفاعلية، فيديوهات شرح، رسوم توضيحية.</p>', 
+              activities:'<ul class="activity-list"><li><i class="fas fa-check-circle"></i> 1. صمم إنفوجرافيك لملخص درس باستخدام Canva.</li><li><i class="fas fa-check-circle"></i> 2. أنتج فيديو تعليمي (٢-٣ دقائق) باستخدام Screencastify.</li><li><i class="fas fa-check-circle"></i> 3. جرب Powtoon لإنشاء فيديو كرتوني.</li><li><i class="fas fa-check-circle"></i> 4. أعد تصميم عرض بوربوينت تقليدي إلى فيديو.</li><li><i class="fas fa-check-circle"></i> 5. صمم غلافاً جذاباً للفيديو.</li><li><i class="fas fa-check-circle"></i> 6. أضف ترجمة إلى فيديو تعليمي.</li><li><i class="fas fa-check-circle"></i> 7. كيف تختار الموسيقى التصويرية المناسبة؟</li><li><i class="fas fa-check-circle"></i> 8. أنشئ اختباراً تفاعلياً داخل الفيديو (Edpuzzle).</li><li><i class="fas fa-check-circle"></i> 9. ناقش حقوق الملكية الفكرية عند استخدام صور وفيديوهات.</li><li><i class="fas fa-check-circle"></i> 10. انشر فيديوك على قناة يوتيوب صفية.</li></ul>',
+              resources:'<ul class="activity-list"><li><i class="fas fa-link"></i> Canva for Education, Powtoon.</li><li><i class="fas fa-file"></i> دليل تصميم الفيديو التعليمي.</li><li><i class="fas fa-video"></i> قناة نماذج فيديوهات تعليمية.</li></ul>',
+              assessment:'<ul class="activity-list"><li><i class="fas fa-file"></i> أنتج فيديو تعليمي متكامل (٥ دقائق) يشرح مفهوماً صعباً.</li><li><i class="fas fa-check"></i> معيار الإتقان: وضوح الصوت والصورة، وتضمين رسوم توضيحية.</li></ul>' 
+            },
+            // ========== التصميم والتقويم (16-20) ==========
+            { id:16, path:'design', pathName:'التصميم والتقويم', level:1, title:'تصميم الوحدات الدراسية', 
+              icon:'<i class="fas fa-pencil-ruler"></i>', 
+              objective:'تخطيط وحدة دراسية متكاملة الأركان',
+              content:'<p>التحليل، التصميم، التطوير، التنفيذ، التقويم (نموذج ADDIE). كتابة الأهداف، اختيار المحتوى، الأنشطة، استراتيجيات التقويم.</p>', 
+              activities:'<ul class="activity-list"><li><i class="fas fa-check-circle"></i> 1. اختر موضوعاً لبناء وحدة دراسية.</li><li><i class="fas fa-check-circle"></i> 2. اكتب ٥ أهداف سلوكية للوحدة (SMART).</li><li><i class="fas fa-check-circle"></i> 3. حدد المحتوى الرئيسي والفرعي.</li><li><i class="fas fa-check-circle"></i> 4. صمم أنشطة متنوعة تناسب الأهداف.</li><li><i class="fas fa-check-circle"></i> 5. أعد جدولاً زمنياً للحصص.</li><li><i class="fas fa-check-circle"></i> 6. أدرج وسائل تعليمية رقمية ومادية.</li><li><i class="fas fa-check-circle"></i> 7. صمم أدوات تقويم (اختبار، مشروع، ملف إنجاز).</li><li><i class="fas fa-check-circle"></i> 8. اكتب دليل المعلم للوحدة.</li><li><i class="fas fa-check-circle"></i> 9. ناقش كيفية تكييف الوحدة للطلاب الموهوبين وذوي صعوبات.</li><li><i class="fas fa-check-circle"></i> 10. قيم الوحدة بعد التنفيذ واقترح تحسينات.</li></ul>',
+              resources:'<ul class="activity-list"><li><i class="fas fa-file"></i> قوالب تخطيط وحدات.</li><li><i class="fas fa-link"></i> أمثلة لوحدات جاهزة.</li><li><i class="fas fa-book"></i> كتاب: "تصميم التعليم".</li></ul>',
+              assessment:'<ul class="activity-list"><li><i class="fas fa-file"></i> سلم خطة وحدة دراسية متكاملة (المرحلة، الأهداف، المحتوى، الأنشطة، التقويم).</li><li><i class="fas fa-check"></i> معيار الإتقان: شمول جميع العناصر وترابطها.</li></ul>' 
+            },
+            { id:17, path:'design', pathName:'التصميم والتقويم', level:2, title:'استراتيجيات التقويم البديل', 
+              icon:'<i class="fas fa-clipboard-list"></i>', 
+              objective:'توظيف ملف الإنجاز والمشاريع والملاحظة في التقويم',
+              content:'<p>ملف الإنجاز (Portfolio)، المشاريع، العروض التقديمية، التقويم الذاتي، تقويم الأقران. تصميم سلم تقدير (Rubric).</p>', 
+              activities:'<ul class="activity-list"><li><i class="fas fa-check-circle"></i> 1. صمم ملف إنجاز إلكتروني (باستخدام Google Sites مثلاً).</li><li><i class="fas fa-check-circle"></i> 2. أنشئ بطاقة ملاحظة لتقييم مهارة شفهية.</li><li><i class="fas fa-check-circle"></i> 3. اكتب أسئلة للتقييم الذاتي بعد مشروع.</li><li><i class="fas fa-check-circle"></i> 4. صمم نموذجاً لتقييم الأقران.</li><li><i class="fas fa-check-circle"></i> 5. ضع rubric لتقييم عرض تقديمي (٤ مستويات).</li><li><i class="fas fa-check-circle"></i> 6. ناقش متى نستخدم التقويم البديل بدل التقليدي.</li><li><i class="fas fa-check-circle"></i> 7. أعد تصميم اختبار نهائي ليشمل خيارات متعددة (مشروع، مقال، ملف).</li><li><i class="fas fa-check-circle"></i> 8. وثق تجربة استخدام التقويم البديل في صفك.</li><li><i class="fas fa-check-circle"></i> 9. كيف تحقق الموضوعية في التقويم البديل؟</li><li><i class="fas fa-check-circle"></i> 10. قارن بين التقويم البديل والتقليدي من حيث الصدق والثبات.</li></ul>',
+              resources:'<ul class="activity-list"><li><i class="fas fa-file-pdf"></i> دليل بناء rubrics.</li><li><i class="fas fa-link"></i> نماذج ملفات إنجاز طلابية.</li><li><i class="fas fa-video"></i> ورشة عن التقويم البديل.</li></ul>',
+              assessment:'<ul class="activity-list"><li><i class="fas fa-file"></i> صمم مهمة أدائية و rubric لتقييمها.</li><li><i class="fas fa-check"></i> معيار الإتقان: وضوح المعايير وارتباطها بالأهداف.</li></ul>' 
+            },
+            { id:18, path:'design', pathName:'التصميم والتقويم', level:1, title:'إعداد الاختبارات الإلكترونية', 
+              icon:'<i class="fas fa-laptop-code"></i>', 
+              objective:'تصميم اختبارات إلكترونية بمستويات معرفية متنوعة',
+              content:'<p>المواصفات، جدول المواصفات، أنواع الأسئلة، الصدق والثبات، بنوك الأسئلة، تحليل النتائج.</p>', 
+              activities:'<ul class="activity-list"><li><i class="fas fa-check-circle"></i> 1. أعد جدول مواصفات لوحدة دراسية.</li><li><i class="fas fa-check-circle"></i> 2. صمم ٥ أسئلة موضوعية تغطي مستويات بلوم.</li><li><i class="fas fa-check-circle"></i> 3. أعد استخدام بنك أسئلة لإنشاء نموذج اختبار.</li><li><i class="fas fa-check-circle"></i> 4. ناقش شروط صياغة أسئلة الاختيار من متعدد.</li><li><i class="fas fa-check-circle"></i> 5. أنشئ اختباراً على منصة مدرستي أو كلاس روم.</li><li><i class="fas fa-check-circle"></i> 6. حلل نتائج اختبار باستخدام إكسل.</li><li><i class="fas fa-check-circle"></i> 7. احسب معامل الصعوبة والتمييز لفقرات.</li><li><i class="fas fa-check-circle"></i> 8. كيف تتصدى للغش في الاختبارات الإلكترونية؟</li><li><i class="fas fa-check-circle"></i> 9. أعد تصميم اختبار مقالي ليكون موضوعياً.</li><li><i class="fas fa-check-circle"></i> 10. قارن بين اختبار تكيفي وآخر خطي.</li></ul>',
+              resources:'<ul class="activity-list"><li><i class="fas fa-file-excel"></i> جدول مواصفات (قالب).</li><li><i class="fas fa-link"></i> دليل بناء الاختبارات (قياس).</li><li><i class="fas fa-file"></i> أمثلة على تحليل الفقرات.</li></ul>',
+              assessment:'<ul class="activity-list"><li><i class="fas fa-file"></i> أعد جدول مواصفات واختباراً إلكترونياً من ٢٠ سؤالاً.</li><li><i class="fas fa-check"></i> معيار الإتقان: توافق الأسئلة مع جدول المواصفات وتوزعها على المستويات.</li></ul>' 
+            },
+            { id:19, path:'design', pathName:'التصميم والتقويم', level:2, title:'تحليل بيانات التعلم', 
+              icon:'<i class="fas fa-chart-bar"></i>', 
+              objective:'استخدام بيانات الطلاب لتحسين التعليم',
+              content:'<p>تحليل نتائج الاختبارات، نسب الحضور، المشاركة، أدوات التحليلات في المنصات، اتخاذ القرارات.</p>', 
+              activities:'<ul class="activity-list"><li><i class="fas fa-check-circle"></i> 1. استخرج تقريراً من منصة كلاس ريم.</li><li><i class="fas fa-check-circle"></i> 2. حدد الطلاب المعرضين للخطر بناء على البيانات.</li><li><i class="fas fa-check-circle"></i> 3. صمم خطة تدخل لطلاب ضعاف.</li><li><i class="fas fa-check-circle"></i> 4. حلل توزيع درجات اختبار وقدم تغذية راجعة جماعية.</li><li><i class="fas fa-check-circle"></i> 5. تابع تطور طالب على مدى فصل دراسي.</li><li><i class="fas fa-check-circle"></i> 6. ناقش كيفية حماية خصوصية بيانات الطلاب.</li><li><i class="fas fa-check-circle"></i> 7. استخدم Excel لإنشاء رسم بياني يظهر تحسناً أو تراجعاً.</li><li><i class="fas fa-check-circle"></i> 8. كيف تستخدم بيانات الحضور والمشاركة في التقويم التكويني؟</li><li><i class="fas fa-check-circle"></i> 9. اقرأ دراسة حالة عن مدرسة استخدمت البيانات لتحسين النتائج.</li><li><i class="fas fa-check-circle"></i> 10. صمم لوحة معلومات (Dashboard) لأولياء الأمور.</li></ul>',
+              resources:'<ul class="activity-list"><li><i class="fas fa-file"></i> دليل تحليل البيانات التعليمية.</li><li><i class="fas fa-link"></i> أدوات تصور البيانات (Tableau, Google Data Studio).</li><li><i class="fas fa-video"></i> محاضرة: "التعلم المعزز بالبيانات".</li></ul>',
+              assessment:'<ul class="activity-list"><li><i class="fas fa-file"></i> قدم تحليلاً لبيانات صف (حقيقي أو وهمي) مع توصيات قابلة للتنفيذ.</li><li><i class="fas fa-check"></i> معيار الإتقان: استخدام ٣ أدوات تحليل مختلفة وتقديم رسمين بيانيين.</li></ul>' 
+            },
+            { id:20, path:'design', pathName:'التصميم والتقويم', level:1, title:'تطوير الأنشطة التفاعلية', 
+              icon:'<i class="fas fa-puzzle-piece"></i>', 
+              objective:'تصميم أنشطة تفاعلية جاذبة للطلاب',
+              content:'<p>أنشطة فردية وجماعية، أونلاين وأوفلاين، أوراق عمل تفاعلية (Wizer.me, Liveworksheets)، عروض تقديمية تفاعلية (Nearpod, Pear Deck).</p>', 
+              activities:'<ul class="activity-list"><li><i class="fas fa-check-circle"></i> 1. حول ورقة عمل عادية إلى تفاعلية باستخدام Liveworksheets.</li><li><i class="fas fa-check-circle"></i> 2. أضف عناصر تفاعلية لعرض تقديمي (Nearpod).</li><li><i class="fas fa-check-circle"></i> 3. صمم نشاط سحب وإفلات على PowerPoint.</li><li><i class="fas fa-check-circle"></i> 4. أنشئ استطلاع رأي فوري خلال الحصة.</li><li><i class="fas fa-check-circle"></i> 5. صمم لوحة اختيارات تفاعلية.</li><li><i class="fas fa-check-circle"></i> 6. استخدم أداة Padlet لجمع أفكار الطلاب.</li><li><i class="fas fa-check-circle"></i> 7. كيف تصمم نشاطاً يتضمن فيديو تفاعلياً؟</li><li><i class="fas fa-check-circle"></i> 8. أعد تصميم مراجعة على شكل متاهة رقمية.</li><li><i class="fas fa-check-circle"></i> 9. ناقش كيف تحفز الأنشطة التفاعلية جميع الطلاب.</li><li><i class="fas fa-check-circle"></i> 10. قيم أثر نشاط تفاعلي على مشاركة الطلاب.</li></ul>',
+              resources:'<ul class="activity-list"><li><i class="fas fa-link"></i> منصات: Nearpod, Pear Deck, Wizer.me.</li><li><i class="fas fa-file"></i> دليل تصميم الأنشطة التفاعلية.</li><li><i class="fas fa-video"></i> فيديوهات تدريبية على الأدوات.</li></ul>',
+              assessment:'<ul class="activity-list"><li><i class="fas fa-file"></i> صمم نشاطاً تفاعلياً متكاملاً (رقمي أو ورقي) مع وصف طريقة التنفيذ.</li><li><i class="fas fa-check"></i> معيار الإتقان: استخدام عنصرين تفاعليين على الأقل (فيديو، سحب، استطلاع).</li></ul>' 
+            }
+        ];
+
+        const categories = [
+            { id:'all', name:'الكل' },
+            { id:'philosophy', name:'الفلسفة والهوية' },
+            { id:'strategies', name:'استراتيجيات التعلم' },
+            { id:'technology', name:'التقنية والمستقبل' },
+            { id:'design', name:'التصميم والتقويم' }
+        ];
+
+        let completed = new Set();
+        let currentFilter = 'all';
+        let expandedCard = null;
+
+        // عناصر DOM
+        const cardsGrid = document.getElementById('cardsGrid');
+        const categoryFilter = document.getElementById('categoryFilter');
+        const modal = document.getElementById('modal');
+        const modalContent = document.getElementById('modalContent');
+        const searchBtn = document.getElementById('searchBtn');
+        const searchModal = document.getElementById('searchModal');
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const presentationSection = document.getElementById('presentationSection');
+        const trainingsSection = document.getElementById('trainingsSection');
+        const browseTrainingsBtn = document.getElementById('browseTrainingsBtn');
+
+        // تحميل التقدم
+        function loadProgress() {
+            const saved = localStorage.getItem('tamkeenProgress');
+            if (saved) completed = new Set(JSON.parse(saved));
+            updateProgress();
+        }
+        function saveProgress() {
+            localStorage.setItem('tamkeenProgress', JSON.stringify([...completed]));
+            updateProgress();
+        }
+        function updateProgress() {
+            const percent = Math.round((completed.size / trainingData.length) * 100);
+            if (progressBar) progressBar.style.width = percent + '%';
+            if (progressText) progressText.textContent = percent + '%';
+        }
+
+        // عرض الفئات
+        function renderCategories() {
+            categoryFilter.innerHTML = categories.map(c => `<button class="category-pill ${c.id===currentFilter?'active':''}" data-path="${c.id}">${c.name}</button>`).join('');
+            document.querySelectorAll('.category-pill').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    currentFilter = e.target.dataset.path;
+                    renderCategories();
+                    renderCards();
+                });
+            });
+        }
+
+        // عرض البطاقات
+        function renderCards() {
+            const filtered = currentFilter === 'all' ? trainingData : trainingData.filter(d => d.path === currentFilter);
+            cardsGrid.innerHTML = filtered.map(item => {
+                const isCompleted = completed.has(item.id);
+                const isExpanded = expandedCard === item.id;
+                const tabs = `
+                    <div class="tabs" data-card-id="${item.id}">
+                        <button class="tab-btn active" data-tab="obj-${item.id}">الأهداف</button>
+                        <button class="tab-btn" data-tab="cont-${item.id}">المحتوى</button>
+                        <button class="tab-btn" data-tab="act-${item.id}">الأنشطة</button>
+                        <button class="tab-btn" data-tab="res-${item.id}">المواد</button>
+                        <button class="tab-btn" data-tab="eval-${item.id}">التقييم</button>
+                    </div>
+                    <div class="tab-pane active-pane" id="obj-${item.id}"><i class="fas fa-bullseye"></i> <strong>الأهداف:</strong> ${item.objective}</div>
+                    <div class="tab-pane" id="cont-${item.id}"><i class="fas fa-file-alt"></i> <strong>المحتوى النظري:</strong> ${item.content}</div>
+                    <div class="tab-pane" id="act-${item.id}"><i class="fas fa-pen-fancy"></i> <strong>الأنشطة التفاعلية:</strong> ${item.activities}</div>
+                    <div class="tab-pane" id="res-${item.id}"><i class="fas fa-link"></i> <strong>المواد والروابط:</strong> ${item.resources}</div>
+                    <div class="tab-pane" id="eval-${item.id}"><i class="fas fa-check-double"></i> <strong>التقييم:</strong> ${item.assessment}</div>
+                `;
+                return `
+                    <div class="card p-6 transition ${isExpanded ? 'expanded' : ''}" data-id="${item.id}">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="icon-container text-accent text-2xl">${item.icon}</div>
+                            <div class="flex gap-1">${[1,2,3].map(lvl => `<div class="level-dot ${lvl > item.level ? 'inactive':''}"></div>`).join('')}</div>
+                        </div>
+                        <h3 class="text-lg font-bold mb-1">${item.title}</h3>
+                        <p class="text-sm text-accent mb-2">${item.pathName}</p>
+                        <p class="text-sm text-cream/70 mb-4 line-clamp-2">${item.objective}</p>
+                        <div class="flex items-center justify-between">
+                            <button class="complete-btn ${isCompleted ? 'completed' : ''}" data-id="${item.id}" style="background:transparent; border:2px solid var(--accent); border-radius:50%; width:40px; height:40px; display:flex; align-items:center; justify-content:center; color:${isCompleted ? 'var(--bg)' : 'var(--accent)'}; background-color:${isCompleted ? 'var(--accent)' : 'transparent'}" onclick="event.stopPropagation(); toggleComplete(${item.id})"><i class="fas ${isCompleted ? 'fa-check' : 'fa-check'}"></i></button>
+                            <span class="text-sm text-cream/50"><i class="fas fa-clock ml-1"></i> ١٠-١٥ د</span>
+                        </div>
+                        <button class="expand-btn" data-id="${item.id}">
+                            <i class="fas fa-chevron-down"></i>
+                            <span>${isExpanded ? 'إخفاء التفاصيل' : 'عرض التفاصيل'}</span>
+                        </button>
+                        <div class="expanded-content">
+                            ${tabs}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // إعادة ربط الأحداث
+            document.querySelectorAll('.complete-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const id = parseInt(btn.dataset.id);
+                    toggleComplete(id);
+                });
+            });
+
+            document.querySelectorAll('.expand-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const id = parseInt(btn.dataset.id);
+                    expandedCard = expandedCard === id ? null : id;
+                    renderCards();
+                });
+            });
+
+            // أحداث التبويبات
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const cardId = btn.closest('.tabs').dataset.cardId;
+                    const tabId = btn.dataset.tab;
+                    btn.closest('.tabs').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const panes = btn.closest('.expanded-content').querySelectorAll('.tab-pane');
+                    panes.forEach(p => p.classList.remove('active-pane'));
+                    document.getElementById(tabId).classList.add('active-pane');
+                });
+            });
+        }
+
+        // تبديل حالة الإكمال
+        window.toggleComplete = function(id) {
+            if (completed.has(id)) completed.delete(id);
+            else completed.add(id);
+            saveProgress();
+            renderCards();
+        };
+
+        // البحث
+        searchBtn.addEventListener('click', () => { searchModal.classList.add('active'); searchInput.focus(); });
+        function closeSearch() { searchModal.classList.remove('active'); searchInput.value = ''; searchResults.innerHTML = ''; }
+        searchModal.addEventListener('click', (e) => { if (e.target === searchModal) closeSearch(); });
+
+        searchInput.addEventListener('input', () => {
+            const q = searchInput.value.trim().toLowerCase();
+            if (q.length < 2) { searchResults.innerHTML = '<p class="text-cream/60 p-4">اكتب كلمتين على الأقل</p>'; return; }
+            const results = trainingData.filter(d => d.title.includes(q) || d.objective.includes(q) || d.content.includes(q));
+            if (results.length === 0) { searchResults.innerHTML = '<p class="text-cream/60 p-4">لا توجد نتائج</p>'; return; }
+            searchResults.innerHTML = results.map(r => `
+                <button class="search-item" data-id="${r.id}">
+                    <div class="flex gap-3 items-center"><span style="background:${r.path==='philosophy'?'#f5b342':r.path==='strategies'?'#3b82f6':r.path==='technology'?'#2ecf8e':'#b87333'}; width:8px; height:40px; border-radius:20px;"></span><div><strong>${r.id}. ${r.title}</strong><br><small>${r.pathName}</small></div></div>
+                </button>
+            `).join('');
+            document.querySelectorAll('.search-item').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.dataset.id);
+                    closeSearch();
+                    currentFilter = 'all';
+                    renderCategories();
+                    renderCards();
+                    setTimeout(() => {
+                        const card = document.querySelector(`.card[data-id="${id}"]`);
+                        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 100);
+                });
+            });
+        });
+
+        // دوال جديدة للأزرار
+        window.scrollToTrainings = function() {
+            // إخفاء العرض التقديمي إذا كان ظاهراً
+            presentationSection.style.display = 'none';
+            // التمرير إلى قسم التدريبات
+            trainingsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+
+        window.showPresentation = function() {
+            // إظهار العرض التقديمي
+            presentationSection.style.display = 'block';
+            // التمرير إلى العرض التقديمي
+            presentationSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+
+        window.hidePresentation = function() {
+            presentationSection.style.display = 'none';
+        };
+
+        window.startDevelopment = function() {
+            // بدء التطوير - التمرير إلى التدريبات وإظهارها
+            presentationSection.style.display = 'none';
+            trainingsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            // يمكن إضافة رسالة ترحيبية أو فتح أول تدريب تلقائياً
+            setTimeout(() => {
+                const firstCard = document.querySelector('.card');
+                if (firstCard) {
+                    firstCard.classList.add('expanded');
+                    expandedCard = parseInt(firstCard.dataset.id);
+                    renderCards();
+                }
+            }, 500);
+        };
+
+        // تهيئة
+        loadProgress();
+        renderCategories();
+        renderCards();
+
+        // إغلاق بالـ Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') { closeSearch(); }
+        });
+    </script>
+</body>
+</html>
